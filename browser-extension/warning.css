@@ -1,0 +1,4 @@
+body { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+#box { max-width: 640px; width: 100%; padding: 22px; border-width: 2px; }
+#box.block { border-color: var(--red); box-shadow: 0 0 40px -10px #ef4444; } #box.confirm { border-color: var(--amber); }
+#title { font-size: 22px; } #url { word-break: break-all; }

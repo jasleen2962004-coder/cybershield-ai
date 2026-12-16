@@ -1,0 +1,37 @@
+/* ---------------------------------------------------------------------------
+   App-wide shimmer. ONE definition, applied to every card-style surface:
+   - Card (components/Bits.jsx)  -> class "cs-shimmer"
+   - .viz-panel / .viz-kpi       -> selectors below
+   To retune the look, edit only the keyframes / gradient in this file.
+   The sheen sits above the content at very low opacity and never captures
+   pointer events, so text, buttons and charts stay fully usable.
+--------------------------------------------------------------------------- */
+.cs-shimmer,
+.viz-panel,
+.viz-kpi { position: relative; }
+
+.cs-shimmer::after,
+.viz-panel::after,
+.viz-kpi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, rgba(91, 157, 255, 0.075) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: csShimmer 7s ease-in-out infinite;
+}
+
+@keyframes csShimmer {
+  0%   { background-position: 130% 0; }
+  55%  { background-position: -30% 0; }
+  100% { background-position: -30% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-shimmer::after,
+  .viz-panel::after,
+  .viz-kpi::after { animation: none; opacity: 0; }
+}

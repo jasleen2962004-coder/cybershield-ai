@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/database/cybershield.db
+backend/ml/artifacts/
+backend/data/reports/
+node_modules/
+frontend/dist/
+.env
+backend/.env
+*.log
+# Python virtual environments
+venv/
+.venv/
+
+# Other environment files
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+
+# Generated PDFs
+*.pdf

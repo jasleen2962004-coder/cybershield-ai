@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CyberShield</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <h1>CyberShield</h1>
+  <section class="card" aria-live="polite">
+    <h2>Website safety status</h2>
+    <div id="host" class="muted">Reading the current tab…</div>
+    <div class="row"><span id="status" class="badge unknown">…</span><span id="score" class="muted"></span></div>
+    <p id="notice" class="muted"></p>
+  </section>
+  <section class="card"><h2>Threat information</h2><ul id="threats"><li class="muted">None</li></ul></section>
+  <section class="card"><h2>Security warnings</h2><ul id="warnings"><li class="muted">None</li></ul></section>
+  <section class="card"><h2>Last check</h2><div id="last" class="muted">—</div><div class="row"><button id="recheck">Check this page now</button><a id="opts" href="#" class="muted">Settings</a></div></section>
+  <section class="card"><h2>Manual URL check</h2>
+    <form id="manual" class="row" style="flex-wrap:nowrap"><label for="url" class="muted" hidden>URL</label><input id="url" type="url" placeholder="https://example.com" required><button class="primary" type="submit">Check</button></form>
+    <div id="manualOut" class="muted" aria-live="polite"></div></section>
+  <p class="muted">“No known threats found” is not a guarantee of safety. Checked URLs go to your own CyberShield backend.</p>
+  <script src="popup.js" type="module"></script>
+</body></html>

@@ -1,0 +1,36 @@
+/* Glowing blue border + travelling light for the main INPUT card of: Home (AI Scam Analysis), Website Intelligence,
+   Screenshot Intelligence and QR Code Scanner. Opt-in only: nothing happens unless an element has .cs-input-glow,
+   and it is never put on result cards (those keep their own `Card glow` look). */
+@property --cs-in-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --cs-in-k { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+.rounded-2xl.cs-input-glow {
+  isolation: isolate;
+  border-color: rgba(59, 130, 246, 0.45);
+  transition: --cs-in-k 0.35s ease;
+  animation: cs-in-pulse 3.2s ease-in-out infinite;
+}
+/* keep the existing page fade-in on Home's card, and add the pulse next to it */
+.rounded-2xl.cs-input-glow.animate-fade-in { animation: fadeIn 0.35s ease-out, cs-in-pulse 3.2s ease-in-out infinite; }
+.rounded-2xl.cs-input-glow:hover { --cs-in-k: 1.45; }
+
+/* travelling light: a 1px ring that follows the card border (uses ::before; ::after belongs to the shimmer) */
+.cs-input-glow::before {
+  content: ''; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--cs-in-a), rgba(59, 130, 246, 0.5) 0 55%, #1d4ed8 68%, #60a5fa 80%, #ffffff 86%, #2dd4d4 92%, rgba(59, 130, 246, 0.5) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: cs-in-spin 3.6s linear infinite;
+}
+
+@keyframes cs-in-spin { to { --cs-in-a: 360deg; } }
+@keyframes cs-in-pulse {
+  0%, 100% { box-shadow: 0 0 9px rgba(59, 130, 246, calc(0.35 * var(--cs-in-k))), 0 0 24px -4px rgba(59, 130, 246, calc(0.2 * var(--cs-in-k))), inset 0 0 22px -12px rgba(37, 99, 235, 0.3); }
+  50%      { box-shadow: 0 0 15px rgba(96, 165, 250, calc(0.6 * var(--cs-in-k))), 0 0 36px -4px rgba(59, 130, 246, calc(0.34 * var(--cs-in-k))), inset 0 0 28px -12px rgba(37, 99, 235, 0.42); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rounded-2xl.cs-input-glow, .rounded-2xl.cs-input-glow.animate-fade-in { animation: none; transition: none; box-shadow: 0 0 12px rgba(59, 130, 246, 0.45), inset 0 0 22px -12px rgba(37, 99, 235, 0.35); }
+  .cs-input-glow::before { animation: none; }
+}

@@ -1,0 +1,141 @@
+/* Scam-detection result page (all detection methods). Opt-in classes only: other pages are unaffected. */
+
+/* Glowing blue-bordered card, matching the reference design */
+.rounded-2xl.cs-glow-card {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: linear-gradient(160deg, rgba(13, 24, 50, 0.96), rgba(6, 10, 24, 0.97));
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.12),
+    0 0 26px -8px rgba(59, 130, 246, 0.6),
+    inset 0 0 34px -12px rgba(37, 99, 235, 0.35);
+}
+
+.cs-card-title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.15rem; font-weight: 700; color: #fff; }
+
+/* ---- glowing risk ring ---- */
+.cs-meter__ring { overflow: visible; animation: csRingGlow 3.6s ease-in-out infinite; }
+@keyframes csRingGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px var(--meter-color)) drop-shadow(0 0 12px rgba(91, 70, 255, 0.35)); }
+  50%      { filter: drop-shadow(0 0 11px var(--meter-color)) drop-shadow(0 0 24px rgba(91, 70, 255, 0.55)); }
+}
+.cs-meter__spark { transform-box: view-box; animation: csSpark 5s linear infinite; }
+@keyframes csSpark { to { transform: rotate(360deg); } }
+
+.cs-meter__orbit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+.cs-meter__orbit-a, .cs-meter__orbit-b { transform-box: view-box; transform-origin: 0 0; }
+.cs-meter__orbit-a { transform: rotate(-24deg); animation: csOrbitA 16s linear infinite; }
+.cs-meter__orbit-b { transform: rotate(28deg);  animation: csOrbitB 22s linear infinite reverse; }
+@keyframes csOrbitA { from { transform: rotate(-24deg); } to { transform: rotate(336deg); } }
+@keyframes csOrbitB { from { transform: rotate(28deg); }  to { transform: rotate(388deg); } }
+
+/* ---- detection summary ---- */
+.cs-summary { display: flex; align-items: center; gap: 1.5rem; }
+.cs-summary__art { flex: none; width: 8.5rem; display: flex; justify-content: center; }
+.cs-summary__divider { align-self: stretch; width: 1px; background: linear-gradient(transparent, rgba(59, 130, 246, 0.45), transparent); }
+@media (max-width: 639px) {
+  .cs-summary { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .cs-summary__divider { display: none; }
+}
+
+/* ---- what should you do ---- */
+.cs-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.cs-steps li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; color: #d6dbe6; line-height: 1.35; }
+.cs-steps__n {
+  flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.05rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; color: #fff;
+  background: #2563eb; box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+}
+.cs-actions { display: flex; align-items: center; gap: 1rem; }
+.cs-actions__art { flex: none; width: 8.5rem; display: flex; justify-content: center; }
+@media (max-width: 639px) { .cs-actions__art { display: none; } }
+.cs-float { animation: csFloat 5s ease-in-out infinite; }
+@keyframes csFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ---- dashboard tiles + chart on the result page ---- */
+.cs-tile { background: rgba(8, 14, 30, 0.7); border: 1px solid rgba(59, 130, 246, 0.25); }
+.cs-chart-seg { display: flex; gap: 0.15rem; padding: 0.2rem; border-radius: 0.6rem; background: rgba(24, 35, 56, 0.9); border: 1px solid rgba(59, 130, 246, 0.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-meter__ring, .cs-meter__spark, .cs-meter__orbit-a, .cs-meter__orbit-b, .cs-float { animation: none; }
+}
+
+
+/* ===========================================================================
+   Glow + shimmer upgrade (applies to every detection result page)
+   =========================================================================== */
+
+/* ---- result cards: ambient blue/purple light, flowing glowing border, stronger sheen ---- */
+.rounded-2xl.cs-glow-card {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.16), transparent 48%),
+    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.14), transparent 48%),
+    linear-gradient(160deg, rgba(13, 24, 50, 0.96), rgba(6, 10, 24, 0.97));
+  animation: csCardGlow 6s ease-in-out infinite;
+}
+@keyframes csCardGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(59,130,246,.12), 0 0 22px -8px rgba(59,130,246,.55), 0 0 40px -22px rgba(139,92,246,.5), inset 0 0 34px -12px rgba(37,99,235,.35); }
+  50%      { box-shadow: 0 0 0 1px rgba(59,130,246,.2),  0 0 32px -6px rgba(59,130,246,.75), 0 0 56px -18px rgba(139,92,246,.65), inset 0 0 40px -12px rgba(37,99,235,.45); }
+}
+/* 1px gradient border that slowly flows blue -> purple -> blue */
+.cs-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(59,130,246,.95), rgba(139,92,246,.75), rgba(59,130,246,.15), rgba(59,130,246,.95));
+  background-size: 300% 300%;
+  animation: csBorderFlow 9s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@keyframes csBorderFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+/* the existing sheen was ~7% opacity (barely visible) - stronger on result cards, still text-safe */
+.cs-glow-card.cs-shimmer::after {
+  background: linear-gradient(110deg, transparent 38%, rgba(125, 165, 255, 0.15) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+}
+
+/* ---- risk ring: rotating blue/purple/level-colour halo + travelling shine ---- */
+.cs-meter { isolation: isolate; }
+.cs-meter__halo {
+  position: absolute; inset: -4px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, var(--meter-color), #3b82f6);
+  filter: blur(22px); opacity: .5;
+  animation: csHaloSpin 10s linear infinite, csHaloPulse 4s ease-in-out infinite;
+}
+@keyframes csHaloSpin  { to { transform: rotate(360deg); } }
+@keyframes csHaloPulse { 0%, 100% { opacity: .38; } 50% { opacity: .62; } }
+.cs-meter__shine {
+  position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 68%, rgba(196,181,253,.0) 68%, rgba(196,181,253,.55) 90%, rgba(255,255,255,.9) 97%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+  animation: csHaloSpin 4.5s linear infinite;
+}
+.cs-meter__text { z-index: 2; text-shadow: 0 0 14px rgba(0, 0, 0, .55); }
+
+/* ---- detection summary: labelled facts ---- */
+.cs-facts { display: grid; gap: .6rem; margin: 0; }
+.cs-facts dt { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5b9dff; }
+.cs-facts dd { margin: .1rem 0 0; font-size: .875rem; line-height: 1.45; color: #d1d5db; }
+.cs-iconart {
+  width: 6.5rem; height: 6.5rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #93c5fd; background: radial-gradient(circle, rgba(59,130,246,.28), rgba(59,130,246,.06) 70%);
+  border: 1px solid rgba(96,165,250,.5); box-shadow: 0 0 26px -4px rgba(59,130,246,.7);
+}
+.cs-iconart--risky   { color: #fca5a5; border-color: rgba(248,113,113,.6); background: radial-gradient(circle, rgba(239,68,68,.25), rgba(239,68,68,.05) 70%); box-shadow: 0 0 26px -4px rgba(239,68,68,.65); }
+.cs-iconart--caution { color: #fcd34d; border-color: rgba(251,191,36,.55); background: radial-gradient(circle, rgba(245,158,11,.22), rgba(245,158,11,.05) 70%); box-shadow: 0 0 26px -4px rgba(245,158,11,.55); }
+.cs-iconart--safe    { color: #86efac; border-color: rgba(74,222,128,.55); background: radial-gradient(circle, rgba(34,197,94,.22), rgba(34,197,94,.05) 70%); box-shadow: 0 0 26px -4px rgba(34,197,94,.55); }
+
+/* ---- glowing blue risk line ---- */
+.cs-chart-line .recharts-line-curve { filter: drop-shadow(0 0 5px rgba(59,130,246,.95)) drop-shadow(0 0 12px rgba(59,130,246,.55)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rounded-2xl.cs-glow-card, .cs-glow-card::before, .cs-meter__halo, .cs-meter__shine { animation: none; }
+}

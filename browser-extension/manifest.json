@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "CyberShield Browser Protection",
+  "version": "1.0.0",
+  "description": "Warns you about confirmed phishing and malware sites by asking your own CyberShield backend. No API keys, no tracking.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "webNavigation", "activeTab"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "CyberShield" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

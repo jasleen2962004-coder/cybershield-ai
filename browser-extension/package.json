@@ -1,0 +1,1 @@
+{ "name": "cybershield-extension", "private": true, "type": "module", "scripts": { "test": "node --test tests/decision.test.mjs" } }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CyberShield options</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="options.css"></head>
+<body><main>
+  <h1>CyberShield Browser Protection - options</h1>
+  <section class="card"><h2>Backend</h2>
+    <label for="backend">Backend URL (your own CyberShield server)</label><input id="backend" type="url">
+    <p class="muted">Default http://localhost:8000. Other addresses need a one-time permission prompt. Checked URLs are sent to this server, and from there to the reputation services it is configured with.</p>
+    <div class="row"><button id="test" type="button">Test connection</button><span id="testOut" class="muted" aria-live="polite"></span></div></section>
+  <section class="card"><h2>Checking</h2>
+    <label><input id="auto" type="checkbox"> Check pages automatically when I navigate</label><br>
+    <label><input id="manualOnly" type="checkbox"> Manual-only mode (only check from the popup)</label><br>
+    <label><input id="sendQuery" type="checkbox"> Include the query string (?a=b) when checking - more accurate, less private</label><br>
+    <label for="sens">Sensitivity</label>
+    <select id="sens"><option value="low">Low - only confirmed threats interrupt</option><option value="normal">Normal - confirmed and suspicious</option><option value="high">High - also pages with some risk signals</option></select></section>
+  <section class="card"><h2>Allowlist</h2><label for="allow">Sites that are never checked (one domain per line)</label><textarea id="allow" rows="4"></textarea></section>
+  <div class="row"><button id="save" class="primary" type="button">Save settings</button><span id="saveOut" class="muted" aria-live="polite"></span></div>
+  <section class="card"><h2>Warning history</h2><p class="muted">Only warnings are stored locally (site, verdict, time) - never ordinary browsing. Capped at 50.</p><ul id="hist"></ul>
+    <div class="row"><button id="clearHist" type="button">Clear warning history</button><button id="clearAll" class="danger" type="button">Clear all extension data</button></div></section>
+  <script src="options.js" type="module"></script>
+</main></body></html>

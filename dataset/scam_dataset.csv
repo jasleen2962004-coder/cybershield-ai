@@ -1,0 +1,52 @@
+text,label,category
+"Your KYC is pending. Your bank account will be blocked today. Click this link immediately to verify.",1,banking_kyc
+"Dear customer your account will be suspended in 24 hours please update your KYC now http://bit.ly/kyc-verify",1,banking_kyc
+"URGENT: Your SBI account has been temporarily blocked. Verify your details within 10 minutes to avoid permanent suspension.",1,banking_kyc
+"Your debit card will expire today. Click here to re-activate your net banking immediately.",1,banking_kyc
+"RBI Alert: Your account is under review due to suspicious activity. Confirm your identity now to avoid a freeze.",1,banking_kyc
+"Your PAN card is not linked to Aadhaar. Your bank account will be deactivated. Update immediately via this link.",1,banking_kyc
+"Congratulations! You have won a lottery of 25,00,000 INR. Send your bank details to claim your prize now.",1,lottery
+"You are the lucky winner of the KBC lottery. Pay a small processing fee of Rs.5000 to receive your prize of 15 lakhs.",1,lottery
+"WINNER! Your mobile number has won $1,000,000 in the international sweepstakes. Reply immediately to claim.",1,lottery
+"You have been selected for a cash reward of Rs 50000. Share your UPI ID to receive the amount today.",1,lottery
+"Congratulations, your number has won a lucky draw prize. Contact our agent immediately before the offer expires.",1,lottery
+"Work from home and earn Rs 5000 daily. No investment needed. Just like and share YouTube videos. Join now.",1,job
+"Urgent hiring! Data entry job, earn 30000 per month, pay Rs 500 registration fee to get started today.",1,job
+"Part time job opportunity, earn daily income by completing simple tasks. Limited seats, apply immediately.",1,job
+"We are offering you a confirmed job at Amazon. Pay a small security deposit to receive your offer letter.",1,job
+"Get hired without interview! Immediate joining, high salary, just pay a token registration amount now.",1,job
+"Double your money in 7 days! Invest now in our guaranteed high-return trading plan with zero risk.",1,investment
+"Join our exclusive crypto trading group, guaranteed 300% returns in one month, limited slots left, act fast.",1,investment
+"Invest Rs 10000 today and get Rs 50000 in 15 days, guaranteed profit, don't miss this golden opportunity.",1,investment
+"Our AI trading bot guarantees daily profits, deposit now to start earning immediately, limited time offer.",1,investment
+"Exclusive stock tip: buy this share before market opens tomorrow, guaranteed 200% gain, act now.",1,investment
+"This is Microsoft support. Your computer has a virus, call this number immediately to fix it and avoid data loss.",1,tech_support
+"Your Windows license has expired. Click here immediately to renew and avoid losing all your files.",1,tech_support
+"Warning! Your device has been hacked. Call our security team now to remove the virus before it spreads.",1,tech_support
+"Hi, are we still meeting for lunch tomorrow at 1pm?",0,legitimate
+"Your Amazon order has been shipped and will arrive on Thursday. Track your package in the app.",0,legitimate
+"Reminder: your electricity bill payment is due on the 5th. No action is needed if you have autopay set up.",0,legitimate
+"Thanks for your application, we'd like to schedule an interview next week, please share your availability.",0,legitimate
+"Your OTP for login is 482913. Do not share this with anyone.",0,legitimate
+"Hey, don't forget to bring the documents for tomorrow's meeting.",0,legitimate
+"Your flight PNR ABC123 is confirmed for 12th October, departure at 6:30 AM.",0,legitimate
+"The quarterly team meeting has been rescheduled to Friday 3 PM.",0,legitimate
+"Your prescription is ready for pickup at the pharmacy.",0,legitimate
+"Happy birthday! Hope you have a wonderful day.",0,legitimate
+"Your monthly statement is now available in your net banking account, please log in through the official app to view it.",0,legitimate
+"Please review the attached document and share your feedback by Monday.",0,legitimate
+"Your Swiggy order has been delivered. Enjoy your meal!",0,legitimate
+"The library book you borrowed is due for return next week.",0,legitimate
+"Your Zoom meeting starts in 10 minutes.",0,legitimate
+"Final notice: Your electricity connection will be disconnected today unless you pay the pending bill immediately via this link.",1,banking_kyc
+"Your Paytm KYC is incomplete, your wallet will be blocked in 2 hours, complete verification now.",1,banking_kyc
+"Aadhaar update required urgently, your services will stop today, click the link to update now.",1,banking_kyc
+"You've won a free iPhone 15! Click here and pay only shipping charges of Rs 199 to claim it.",1,lottery
+"Government scheme approved: You are eligible for Rs 200000 loan waiver, share your bank account to process it now.",1,banking_kyc
+"Earn Rs 2000 per day by just watching ads on your phone, no skills required, join our telegram group now.",1,job
+"Limited period offer: invest in this new coin before listing, guaranteed 10x returns, don't miss out.",1,investment
+"Your laptop has been infected with a trojan virus, call this toll free number now for immediate remote support.",1,tech_support
+"Meeting notes from today have been shared in the drive folder.",0,legitimate
+"Can you send me the report before end of day?",0,legitimate
+"Your gym membership renewal is due next week.",0,legitimate
+"Your package could not be delivered, please reschedule delivery through the official courier website.",0,legitimate
