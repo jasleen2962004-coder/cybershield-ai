@@ -34,7 +34,7 @@ def generate(system: str, contents: list, *, rate_name: str, rate_per_min: int, 
     body = {"system_instruction": {"parts": [{"text": system}]}, "contents": contents, "generationConfig": gen}
     try:
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                          json=body, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, timeout=(5, 40))
+                          json=body, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, timeout=(5, 90))
     except requests.RequestException as exc:
         log.warning("Gemini request failed: %s", redact(exc))
         return {"status": "error", "text": "", "message": "Could not reach the Gemini API."}
