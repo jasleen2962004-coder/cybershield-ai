@@ -1,7 +1,8 @@
 // API client for the v3 modules. Own small request() so services/api.js stays untouched.
 import { ApiError } from './api'
 
-const BASE = '/api'
+import { API_BASE } from '../config'
+const BASE = API_BASE
 
 function friendly(detail) {
   if (!detail) return null
