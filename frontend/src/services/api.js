@@ -3,7 +3,8 @@
 // if the backend is down or a check fails, the caller gets an Error with a
 // user-friendly message instead of a fabricated result.
 
-const BASE = 'https://cybershield-ai-5uq2.onrender.com/api'
+import { API_BASE } from '../config'
+const BASE = API_BASE
 
 export class ApiError extends Error {
   constructor(message, status) {
