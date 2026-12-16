@@ -1,3 +1,4 @@
+import { API_BASE } from '../../config'
 import { useEffect, useState } from 'react'
 import { AlertTriangle, CheckCircle2, Chrome, Download, ShieldCheck, XCircle } from 'lucide-react'
 import { Card, ErrorBanner } from '../../components/Bits'
@@ -8,7 +9,14 @@ export default function BrowserProtection() {
   const check = async () => {
     setPing({ state: 'checking' })
     try {
-      const r = await fetch('/api/extension/ping')
+      const check = async () => {
+  setPing({ state: 'checking' })
+  try {
+    const r = await fetch(`${API_BASE}/extension/ping`)
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    setPing({ state: 'ok', at: new Date() })
+  } catch (e) { setPing({ state: 'down', error: e.message }) }
+}
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       setPing({ state: 'ok', at: new Date() })
     } catch (e) { setPing({ state: 'down', error: e.message }) }
